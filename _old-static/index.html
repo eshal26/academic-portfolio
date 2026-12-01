@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eshal Ali</title>
+  <meta name="description" content="Eshal Ali — prospective PhD student working on EEG biomarkers of depression, interpretable machine learning, and computational psychiatry.">
+  <meta property="og:title" content="Eshal Ali">
+  <meta property="og:description" content="EEG biomarkers · Interpretable ML · Computational psychiatry">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap nav">
+      <a class="brand" href="#top">Eshal Ali</a>
+      <div class="nav-links">
+        <a href="#publications">Publications</a>
+        <a href="#research">Research</a>
+        <a href="#teaching">Teaching</a>
+        <a href="cv.pdf">CV</a>
+        <button id="theme" class="theme-btn" aria-label="Toggle dark mode">◐</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap" id="top">
+
+    <!-- ============ ABOUT ============ -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Eshal Ali</h1>
+
+        <p>
+          I am a Computer and Information Sciences graduate of the
+          <a href="https://www.pieas.edu.pk/">Pakistan Institute of Engineering and Applied Sciences (PIEAS)</a>.
+          My research looks at whether machine-learning models of brain activity rely on
+          <strong>neurophysiologically meaningful signals</strong>. I am especially interested in
+          EEG markers of depression and anxiety.
+        </p>
+        <p>
+          For my undergraduate thesis, advised by Dr. Naeem Akhter and Dr. Kamran Safdar, I used
+          concept activation vectors (TCAV) to test which established EEG depression biomarkers a
+          deep classifier encodes, and adapted the pipeline to portable consumer-grade headsets.
+          This work was accepted at <em>IEEE FIT 2026</em>.
+        </p>
+
+        <ul class="links">
+          <li><a href="mailto:eshalali68@gmail.com">Email</a></li>
+          <li><a href="cv.pdf">CV</a></li>
+          <li><a href="https://github.com/eshal26">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/eshal-ali-653781253">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ NEWS ============ -->
+    <section>
+      <h2>News</h2>
+      <ul class="news">
+        <li><time>Nov 2026</time> Built <em>Borderless</em>, a mental-health support platform, at the Future Health Digital Innovation Challenge.</li>
+        <li><time>Oct 2026</time> Started as a Section Leader for Stanford Code in Place, <em>Probability for AI</em>.</li>
+        <li><time>2026</time> Paper on interpretable portable EEG depression screening <strong>accepted at IEEE FIT 2026</strong>.</li>
+        <li><time>Jun 2026</time> Graduated with a BS in Computer &amp; Information Sciences from PIEAS.</li>
+      </ul>
+    </section>
+
+    <!-- ============ PUBLICATIONS ============ -->
+    <section id="publications">
+      <h2>Publications</h2>
+
+      <article class="pub">
+        <span class="venue">FIT 2026</span>
+        <div>
+          <h3>Towards Interpretable Portable EEG Depression Screening: XceptionTimePlus Classification with TCAV-Based Biomarker Explanations</h3>
+          <p class="authors">H. A. S. Nadeem, <span class="me">E. Ali</span>, N. Akhter</p>
+          <p class="where"><em>International Conference on Frontiers of Information Technology (FIT)</em>, IEEE co-sponsored, 2026. <span class="badge">Accepted</span></p>
+          <p class="pub-links">
+            <a href="https://github.com/eshal26/Thesis-Code-Xceptiontime">Code</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="pub">
+        <span class="venue muted">Journal</span>
+        <div>
+          <h3>Concept Activation Vector Analysis for Deep EEG Classification of Major Depressive Disorder</h3>
+          <p class="authors"><span class="me">E. Ali</span>, H. A. S. Nadeem, N. Akhter</p>
+          <p class="where">Extended journal version, <em>in preparation</em>.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ RESEARCH ============ -->
+    <section id="research">
+      <h2>Research Experience</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Undergraduate Thesis: EEG-Based Depression Screening using Explainable AI <a class="inline-link" href="https://github.com/eshal26/Thesis-Code-Xceptiontime">[Code]</a></h3>
+          <span class="date">Oct 2025 – May 2026</span>
+        </div>
+        <p class="org">PIEAS Computer Vision Lab · Advisors: Dr. Naeem Akhter, Dr. Kamran Safdar</p>
+        <ul>
+          <li>Tested whether a deep classifier trained on resting-state EEG (Mumtaz HUSM dataset) relies on established depression biomarkers.</li>
+          <li>Computed six biomarkers from the literature (frontal alpha asymmetry, alpha/beta/theta power, theta/beta ratio, inter-hemispheric coherence) using band-pass filtering and Welch spectral estimation.</li>
+          <li>Used TCAV to find which biomarkers the model's internal representations encode, tested each against random-concept controls, and compared MDD and control subjects with two-sample <em>t</em>-tests.</li>
+          <li>Reached <strong>91.3% accuracy</strong> under subject-independent 10-fold cross-validation, which prevents subject-identity leakage between folds.</li>
+          <li>Adapted the pipeline to a 10-channel, 128 Hz consumer-grade setup (47% fewer channels) and reached <strong>90.9% subject-level accuracy</strong> on a held-out split.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Research Assistant: Multimodal Urdu Emotion Recognition</h3>
+          <span class="date">Nov 2025 – Dec 2025</span>
+        </div>
+        <p class="org">Natural Language Processing Lab, PIEAS</p>
+        <ul>
+          <li>Built a multimodal transformer that combines XLM-R text encodings with wav2vec2 speech features to classify 5 emotions from paired Urdu text and audio.</li>
+          <li>Compared late fusion, cross-modal attention and gated fusion. Gated fusion performed best.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Research Assistant: Leukemia Cell Classification</h3>
+          <span class="date">May 2024 – Nov 2024</span>
+        </div>
+        <p class="org">PIEAS</p>
+        <ul>
+          <li>Benchmarked 5 pretrained and custom CNN architectures on classifying benign and malignant leukemia cells in microscopy images, reaching over 95% accuracy.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ============ TEACHING ============ -->
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Section Leader, Probability for AI</h3>
+          <span class="date">Oct 2026 – Nov 2026</span>
+        </div>
+        <p class="org">Stanford Code in Place (remote)</p>
+        <ul>
+          <li>Led weekly sessions for 12 students over 6 weeks, teaching the probability foundations of machine learning, including maximum likelihood estimation and neural networks, through interactive exercises.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section>
+      <h2>Education</h2>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>BS, Computer and Information Sciences</h3>
+          <span class="date">2022 – 2026</span>
+        </div>
+        <p class="org">Pakistan Institute of Engineering and Applied Sciences (PIEAS), Islamabad · CGPA 3.41/4.00</p>
+      </article>
+      <p class="subhead">Ongoing coursework in neuroscience</p>
+      <ul class="plain">
+        <li>Computational Neuroscience: Neuronal Dynamics of Cognition (EPFL, edX)</li>
+        <li>Introduction to Cognitive Psychology and Neuropsychology (University of Cambridge, Coursera)</li>
+      </ul>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section>
+      <h2>Selected Projects</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Borderless</h3>
+          <p class="org">Future Health Digital Innovation Challenge · 2026</p>
+          <p>A mental-health support platform for patients on waiting lists. A clinician designed its psychometric assessments and coping modules.</p>
+          <a href="https://github.com/tkrupt-llc/borderless">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Loop for ADHD</h3>
+          <p class="org">AssemblyAI Voice Agent Hackathon · Team Lead · 2026</p>
+          <p>A voice-first app that turns unstructured spoken brain-dumps into structured, actionable plans for people with ADHD.</p>
+          <a href="https://github.com/eshal26/Loop">View on GitHub →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ OTHER ============ -->
+    <section>
+      <h2>Other Experience</h2>
+      <ul class="compact">
+        <li><span>Associate AI Engineer, Tkrupt (Lahore)</span><span class="date">Oct 2026 – present</span></li>
+        <li><span>Data Science Intern, NAECO Blue GmbH (remote, Germany): renewable-energy forecasting, 0.85 R², 5.7% NMAE</span><span class="date">Aug – Sep 2025</span></li>
+        <li><span><a href="https://www.holopin.io/hacktoberfest2023/hall/@eshal26">Hacktoberfest Hall of Fame</a>, contributor to GitHub's open-source guide</span><span class="date">Oct 2023</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Neuro &amp; stats</dt><dd>MNE-Python, EEG spectral analysis, Welch PSD, coherence, hypothesis testing, SciPy</dd>
+        <dt>ML &amp; interpretability</dt><dd>PyTorch, TensorFlow/Keras, scikit-learn, Transformers, TCAV, Captum, SHAP</dd>
+        <dt>Programming</dt><dd>Python, NumPy, Pandas, SQL, C/C++</dd>
+        <dt>Languages</dt><dd>English (C1, IELTS 7.5), Urdu (native)</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Eshal Ali · Last updated December 2026</p>
+  </footer>
+
+  <script>
+    document.getElementById('theme').addEventListener('click', () => {
+      const root = document.documentElement;
+      const dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

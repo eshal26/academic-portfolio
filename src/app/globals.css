@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fbfaf7;
+  --fg: #1d1c1a;
+  --muted: #6b675f;
+  --line: #e6e2d8;
+  --surface: #f4f1ea;
+  --accent: #8a2c2c;
+  --accent-soft: #f5eae7;
+}
+.dark {
+  --bg: #121212;
+  --fg: #e9e6df;
+  --muted: #9d988e;
+  --line: #2a2926;
+  --surface: #1a1a19;
+  --accent: #e4a59c;
+  --accent-soft: #2a1d1b;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "kern", "liga", "onum";
+}
+section[id] { scroll-margin-top: 5rem; }
+::selection { background: var(--accent-soft); color: var(--fg); }
+
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color .15s;
+}
+.link:hover { text-decoration-color: var(--accent); }
+
+@media print {
+  aside, .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+}
