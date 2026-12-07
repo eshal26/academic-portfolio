@@ -41,8 +41,8 @@ export function SiteHeader() {
   return (
     <header className="relative z-30 mx-auto flex max-w-6xl items-center justify-between px-5 pt-6 sm:px-8">
       <a href="#home" className="flex items-center gap-4">
-        <span className="text-[1.45rem] font-bold tracking-[-0.03em] text-fg">
-          Eshal Ali<span className="text-accent">.</span>
+        <span className="font-display text-[1.75rem] leading-none text-fg">
+          Eshal <span className="italic text-accent">Ali</span>
         </span>
         <span className="hidden border-l border-line pl-4 text-[0.78rem] leading-tight text-muted sm:block">
           Explainable AI for
@@ -66,7 +66,7 @@ export function PillNav() {
   const active = useActive();
   return (
     <nav aria-label="Sections" className="sticky top-3 z-40 mt-4 flex justify-center px-3">
-      <div className="flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-line/80 bg-surface/80 p-1.5 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] backdrop-blur-md [scrollbar-width:none]">
+      <div className="flex max-w-full items-center gap-0.5 overflow-x-auto rounded-xl border border-line bg-surface/85 p-1 shadow-[0_10px_30px_-16px_rgba(15,30,60,0.35)] backdrop-blur-md [scrollbar-width:none]">
         {items.map(({ id, label, icon: Icon }) => {
           const on = active === id;
           return (
@@ -74,8 +74,8 @@ export function PillNav() {
               key={id}
               href={`#${id}`}
               aria-current={on ? "true" : undefined}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.85rem] transition ${
-                on ? "bg-bg font-semibold text-accent shadow-sm" : "text-muted hover:text-fg"
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[0.85rem] transition ${
+                on ? "bg-accent/10 font-semibold text-accent" : "text-muted hover:bg-bg-alt hover:text-fg"
               }`}
             >
               <Icon size={15} />
@@ -86,7 +86,7 @@ export function PillNav() {
         <span className="mx-1 hidden h-5 w-px bg-line md:block" />
         <a
           href={`mailto:${profile.email}`}
-          className="hidden shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.85rem] text-muted transition hover:text-accent md:inline-flex"
+          className="hidden shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[0.85rem] text-muted transition hover:text-accent md:inline-flex"
         >
           Contact <LuArrowRight size={14} />
         </a>

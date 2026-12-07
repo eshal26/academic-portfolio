@@ -91,10 +91,10 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-6xl gap-6 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:pb-24 lg:pt-20">
         {/* copy */}
         <div className="relative z-10">
-          <h1 className="text-[2.35rem] font-medium leading-[1.06] tracking-[-0.025em] text-fg sm:text-5xl lg:text-[3.6rem]">
+          <h1 className="font-display text-[2.7rem] font-normal leading-[1.02] tracking-[-0.01em] text-fg sm:text-[3.4rem] lg:text-[4.2rem]">
             {hero.pre}
             <br />
-            <span className="text-accent">
+            <span className="italic text-accent">
               {typed}
               <span aria-hidden="true" className="caret ml-[2px] inline-block h-[0.95em] w-[2px] translate-y-[0.12em] bg-accent" />
             </span>

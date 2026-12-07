@@ -5,7 +5,7 @@ import { profile, type Publication } from "@/data/profile";
 
 function Cover({ p, index }: { p: Publication; index: number }) {
   // a generated "cover" tile in place of a journal cover image
-  const hue = index % 2 === 0 ? "from-[#5b1414] to-[#1f0b0b]" : "from-[#1d3557] to-[#0b1422]";
+  const hue = index % 2 === 0 ? "from-[#0b5654] to-[#06201f]" : "from-[#3d2c78] to-[#151030]";
   return (
     <div className={`relative flex aspect-[3/4] w-full flex-col justify-between overflow-hidden rounded-md bg-gradient-to-br ${hue} p-3 text-white shadow-sm`}>
       <span className="text-[0.95rem] font-semibold leading-tight">{p.venueChip}</span>
@@ -48,7 +48,7 @@ export function PublicationRow({ p, index }: { p: Publication; index: number }) 
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2.5 text-[0.8rem]">
-            <span className="rounded border border-emerald-700/20 bg-emerald-700/10 px-2 py-0.5 font-medium text-emerald-800 dark:text-emerald-300">
+            <span className="rounded border border-accent/25 bg-accent/10 px-2 py-0.5 font-medium text-accent">
               {p.venueChip}
             </span>
             <span className="font-medium text-muted">{p.status}</span>

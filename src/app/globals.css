@@ -3,26 +3,26 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f8f7f3;
-  --bg-alt: #efeee9;
+  --bg: #f5f6f8;
+  --bg-alt: #eceef3;
   --surface: #ffffff;
-  --fg: #262626;
-  --muted: #6c6963;
-  --line: #e2e0d9;
-  --accent: #9b1b1b;
-  --blue: #3f66a3;
-  --gold: #a4802c;
+  --fg: #1a1e29;
+  --muted: #5c6373;
+  --line: #dde1e8;
+  --accent: #0d7472;
+  --blue: #6a4fc0;
+  --gold: #c27a17;
 }
 .dark {
-  --bg: #121212;
-  --bg-alt: #181818;
-  --surface: #1e1e1e;
-  --fg: #ecebe7;
-  --muted: #9b988f;
-  --line: #2d2c29;
-  --accent: #e36a6a;
-  --blue: #86a8dc;
-  --gold: #d6b15e;
+  --bg: #0e1117;
+  --bg-alt: #141821;
+  --surface: #1a1f2a;
+  --fg: #e7e9ef;
+  --muted: #9aa1b1;
+  --line: #262c38;
+  --accent: #3cc2bc;
+  --blue: #a68ef2;
+  --gold: #e6a64c;
 }
 
 @theme inline {
@@ -36,6 +36,7 @@
   --color-blue: var(--blue);
   --color-gold: var(--gold);
   --font-sans: var(--font-source), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-display-serif), Georgia, "Times New Roman", serif;
 }
 
 html { scroll-behavior: smooth; }

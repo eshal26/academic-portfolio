@@ -33,7 +33,7 @@ export default function Home() {
           <div className={wrap}>
             <div>
               <p className="text-sm font-medium text-accent">About</p>
-              <h2 className="mt-1 text-[2.2rem] font-medium tracking-[-0.025em]">{profile.name}</h2>
+              <h2 className="mt-1 font-display text-[2.6rem] font-normal">{profile.name}</h2>
               <div className="mt-6 max-w-2xl space-y-4 text-[1.08rem] leading-relaxed">
                 {bio.map((b) => (
                   <p key={b.slice(0, 20)}>
@@ -121,8 +121,8 @@ export default function Home() {
       <footer className="border-t border-line">
         <div className={`${wrap} grid gap-8 py-12 md:grid-cols-[1fr_auto_auto] md:gap-14`}>
           <div className="flex items-start gap-4">
-            <span className="text-[1.35rem] font-bold tracking-[-0.03em]">
-              Eshal Ali<span className="text-accent">.</span>
+            <span className="font-display text-[1.6rem] leading-none">
+              Eshal <span className="italic text-accent">Ali</span>
             </span>
             <span className="border-l border-line pl-4 text-[0.85rem] leading-snug text-muted">
               Explainable AI for
