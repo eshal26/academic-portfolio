@@ -3,10 +3,11 @@
 export const profile = {
   name: "Eshal Ali",
   citationName: "E. Ali", // highlighted in author lists
-  affiliation: "BS Computer & Information Sciences",
+  degree: "BS Computer & Information Sciences",
   institution: "Pakistan Institute of Engineering and Applied Sciences",
   institutionShort: "PIEAS",
   institutionUrl: "https://www.pieas.edu.pk/",
+  location: "Islamabad, Pakistan",
   email: "eshalali68@gmail.com",
   github: "https://github.com/eshal26",
   linkedin: "https://www.linkedin.com/in/eshal-ali-653781253",
@@ -14,59 +15,135 @@ export const profile = {
   lastUpdated: "December 2026",
 };
 
+/** Hero: the highlighted phrase is typed out; each story line can be clicked. */
+export const hero = {
+  pre: "Developing",
+  typed: ["explainable AI", "interpretable models"],
+  post: "to understand the brain in psychiatric disorders.",
+  intro: "I build AI models that",
+  story: [
+    "learn from complex brain activity,",
+    "reveal neural biomarkers of psychiatric disorders,",
+    "enable accessible neurotechnology.",
+  ],
+};
+
+export const bio = [
+  "I work at the intersection of **explainable AI**, **neuroscience** and **psychiatry**. I want AI models of brain activity that are not only accurate, but that rely on neurophysiologically meaningful signals, so they can reveal biomarkers of psychiatric disorders that clinicians can check.",
+  "For my undergraduate thesis at PIEAS, advised by Dr. Naeem Akhter and Dr. Kamran Safdar, I used concept activation vectors (TCAV) to test which established EEG depression biomarkers a deep classifier encodes, and adapted the pipeline to portable consumer-grade headsets. This work was accepted at *IEEE FIT 2026*.",
+];
+
+export const stats = [
+  { value: "91.3%", label: "accuracy, subject-independent 10-fold CV" },
+  { value: "90.9%", label: "subject-level accuracy with a 10-channel headset setup" },
+  { value: "6", label: "literature EEG biomarkers tested with TCAV" },
+];
+
 export type Publication = {
   key: string;
+  shortName: string; // shown on the cover tile
   title: string;
   authors: string[]; // the entry equal to profile.citationName is highlighted
   venue: string;
-  venueShort: string;
-  year: number;
-  status?: string;
+  venueChip: string;
+  dateLabel: string;
+  status: string;
+  summary: string;
+  tags: string[];
   links?: { label: string; href: string }[];
   bibtex?: string;
 };
 
-export const publications: { heading: string; items: Publication[] }[] = [
+export const publications: Publication[] = [
   {
-    heading: "Conference papers",
-    items: [
-      {
-        key: "nadeem2026fit",
-        title:
-          "Towards Interpretable Portable EEG Depression Screening: XceptionTimePlus Classification with TCAV-Based Biomarker Explanations",
-        authors: ["H. A. S. Nadeem", "E. Ali", "N. Akhter"],
-        venue: "International Conference on Frontiers of Information Technology (FIT), co-sponsored by IEEE",
-        venueShort: "FIT 2026",
-        year: 2026,
-        status: "Accepted",
-        links: [{ label: "Code", href: "https://github.com/eshal26/Thesis-Code-Xceptiontime" }],
-        bibtex: `@inproceedings{nadeem2026interpretable,
+    key: "nadeem2026fit",
+    shortName: "Portable EEG · TCAV",
+    title:
+      "Towards Interpretable Portable EEG Depression Screening: XceptionTimePlus Classification with TCAV-Based Biomarker Explanations",
+    authors: ["H. A. S. Nadeem", "E. Ali", "N. Akhter"],
+    venue: "International Conference on Frontiers of Information Technology (FIT), co-sponsored by IEEE",
+    venueChip: "IEEE FIT",
+    dateLabel: "2026",
+    status: "Accepted",
+    summary:
+      "Classifies major depressive disorder from resting-state EEG with XceptionTimePlus, then uses concept activation vectors to test which established depression biomarkers the model encodes, including in a portable 10-channel, 128 Hz configuration.",
+    tags: ["EEG", "Interpretability", "Depression"],
+    links: [{ label: "Code", href: "https://github.com/eshal26/Thesis-Code-Xceptiontime" }],
+    bibtex: `@inproceedings{nadeem2026interpretable,
   title     = {Towards Interpretable Portable {EEG} Depression Screening: {XceptionTimePlus} Classification with {TCAV}-Based Biomarker Explanations},
   author    = {Nadeem, H. A. S. and Ali, Eshal and Akhter, Naeem},
   booktitle = {International Conference on Frontiers of Information Technology (FIT)},
   year      = {2026},
   note      = {Accepted}
 }`,
-      },
-    ],
   },
   {
-    heading: "Manuscripts in preparation",
-    items: [
-      {
-        key: "ali2026cav",
-        title: "Concept Activation Vector Analysis for Deep EEG Classification of Major Depressive Disorder",
-        authors: ["E. Ali", "H. A. S. Nadeem", "N. Akhter"],
-        venue: "Extended journal version",
-        venueShort: "Journal",
-        year: 2026,
-        status: "In preparation",
-      },
-    ],
+    key: "ali2026cav",
+    shortName: "Concept analysis · MDD",
+    title: "Concept Activation Vector Analysis for Deep EEG Classification of Major Depressive Disorder",
+    authors: ["E. Ali", "H. A. S. Nadeem", "N. Akhter"],
+    venue: "Extended journal version",
+    venueChip: "Journal",
+    dateLabel: "In preparation",
+    status: "In preparation",
+    summary:
+      "Extends the conference work with a full concept-activation analysis of six EEG depression biomarkers, each tested against random-concept controls and compared between MDD and control subjects.",
+    tags: ["EEG", "Interpretability"],
+  },
+];
+
+export type Direction = {
+  title: string;
+  color: "accent" | "blue" | "gold";
+  art: "spectrum" | "concepts" | "headset";
+  description: string;
+  example: { label: string; title: string; text: string; href?: string };
+};
+
+export const directions: Direction[] = [
+  {
+    title: "Neural biomarkers of psychiatric disorders",
+    color: "accent",
+    art: "spectrum",
+    description:
+      "Quantifying EEG markers from the literature, such as frontal alpha asymmetry, band power, theta/beta ratio and inter-hemispheric coherence, and testing how they separate patients from controls.",
+    example: {
+      label: "IEEE FIT · 2026",
+      title: "Depression screening from resting-state EEG",
+      text: "A deep classifier reaching 91.3% accuracy under subject-independent cross-validation.",
+      href: "#publications",
+    },
+  },
+  {
+    title: "Explainable AI for neuroscience",
+    color: "blue",
+    art: "concepts",
+    description:
+      "Using concept activation vectors to ask whether a model's internal representations encode known neurophysiological markers, with statistical tests against random controls.",
+    example: {
+      label: "Journal · in preparation",
+      title: "Concept activation analysis",
+      text: "Which of six EEG biomarkers does a deep model rely on, and does that differ between MDD and control subjects?",
+      href: "#publications",
+    },
+  },
+  {
+    title: "Accessible neurotechnology",
+    color: "gold",
+    art: "headset",
+    description:
+      "Making screening models work on consumer-grade EEG, with fewer channels and lower sampling rates, so they could reach people outside specialist clinics.",
+    example: {
+      label: "Thesis · 2026",
+      title: "10-channel, 128 Hz pipeline",
+      text: "47% fewer channels than the clinical montage, with 90.9% subject-level accuracy on a held-out split.",
+      href: "https://github.com/eshal26/Thesis-Code-Xceptiontime",
+    },
   },
 ];
 
 export type Entry = {
+  kind: "Research" | "Teaching" | "Industry";
   title: string;
   org: string;
   orgDetail?: string;
@@ -76,8 +153,9 @@ export type Entry = {
   bullets?: string[];
 };
 
-export const research: Entry[] = [
+export const experience: Entry[] = [
   {
+    kind: "Research",
     title: "Undergraduate Thesis: EEG-Based Depression Screening using Explainable AI",
     org: "PIEAS Computer Vision Lab",
     orgDetail: "Advisors: Dr. Naeem Akhter, Dr. Kamran Safdar",
@@ -93,6 +171,7 @@ export const research: Entry[] = [
     ],
   },
   {
+    kind: "Research",
     title: "Research Assistant: Multimodal Urdu Emotion Recognition",
     org: "Natural Language Processing Lab, PIEAS",
     location: "Islamabad",
@@ -103,6 +182,7 @@ export const research: Entry[] = [
     ],
   },
   {
+    kind: "Research",
     title: "Research Assistant: Leukemia Cell Classification",
     org: "PIEAS",
     location: "Islamabad",
@@ -111,10 +191,8 @@ export const research: Entry[] = [
       "Benchmarked 5 pretrained and custom CNN architectures on classifying benign and malignant leukemia cells in microscopy images, reaching over 95% accuracy.",
     ],
   },
-];
-
-export const teaching: Entry[] = [
   {
+    kind: "Teaching",
     title: "Section Leader, Probability for AI",
     org: "Stanford Code in Place",
     location: "Remote",
@@ -123,17 +201,32 @@ export const teaching: Entry[] = [
       "Led weekly sessions for 12 students over 6 weeks, teaching the probability foundations of machine learning, including maximum likelihood estimation and neural networks, through interactive exercises.",
     ],
   },
-];
-
-export const education: Entry[] = [
   {
-    title: "BS, Computer and Information Sciences",
-    org: "Pakistan Institute of Engineering and Applied Sciences (PIEAS)",
-    orgDetail: "CGPA 3.41/4.00 · Thesis: EEG-Based Depression Screening using Explainable AI",
-    location: "Islamabad",
-    date: "2022 – 2026",
+    kind: "Industry",
+    title: "Associate AI Engineer",
+    org: "Tkrupt",
+    location: "Lahore",
+    date: "Oct 2026 – present",
+    bullets: ["Designing a SaaS platform that automates financial and management workflows for construction companies."],
+  },
+  {
+    kind: "Industry",
+    title: "Data Science Intern",
+    org: "NAECO Blue GmbH",
+    location: "Remote, Germany",
+    date: "Aug 2025 – Sep 2025",
+    bullets: [
+      "Evaluated 4+ time-series approaches (LSTM, Transformer, transfer learning, classical ML) for wind and solar generation forecasting, reaching 0.85 R² and 5.7% NMAE.",
+    ],
   },
 ];
+
+export const education = {
+  degree: "BS, Computer and Information Sciences",
+  school: "Pakistan Institute of Engineering and Applied Sciences (PIEAS)",
+  detail: "CGPA 3.41/4.00 · Thesis: EEG-Based Depression Screening using Explainable AI",
+  date: "2022 – 2026",
+};
 
 export const courses = [
   { title: "Computational Neuroscience: Neuronal Dynamics of Cognition", org: "EPFL (edX)", status: "In progress" },
@@ -142,7 +235,7 @@ export const courses = [
 
 export type Project = {
   title: string;
-  kind: "Hackathon" | "Challenge" | "Open source" | "Project";
+  kind: "Hackathon" | "Challenge" | "Open source";
   event: string;
   role?: string;
   date: string;
@@ -181,25 +274,6 @@ export const projects: Project[] = [
     description: "Featured in the Hacktoberfest Hall of Fame for contributions to GitHub's official open-source guide website.",
     href: "https://www.holopin.io/hacktoberfest2023/hall/@eshal26",
     tags: ["Open source"],
-  },
-];
-
-export const otherExperience: Entry[] = [
-  {
-    title: "Associate AI Engineer",
-    org: "Tkrupt",
-    location: "Lahore",
-    date: "Oct 2026 – present",
-    bullets: ["Designing a SaaS platform that automates financial and management workflows for construction companies."],
-  },
-  {
-    title: "Data Science Intern",
-    org: "NAECO Blue GmbH",
-    location: "Remote, Germany",
-    date: "Aug 2025 – Sep 2025",
-    bullets: [
-      "Evaluated 4+ time-series approaches (LSTM, Transformer, transfer learning, classical ML) for wind and solar generation forecasting, reaching 0.85 R² and 5.7% NMAE.",
-    ],
   },
 ];
 

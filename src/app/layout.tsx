@@ -1,31 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Source_Sans_3 } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const source = Source_Sans_3({ subsets: ["latin"], variable: "--font-source", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Eshal Ali",
   description:
-    "Eshal Ali: research on EEG biomarkers of depression and interpretable machine learning. BS Computer & Information Sciences, PIEAS.",
+    "Eshal Ali: explainable AI for neuroscience and psychiatry, with a focus on EEG biomarkers of psychiatric disorders.",
   openGraph: {
     title: "Eshal Ali",
-    description: "EEG biomarkers of depression · Interpretable machine learning",
+    description: "Explainable AI for neuroscience & psychiatry",
     type: "website",
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${newsreader.variable} ${inter.variable}`}>
-      <body className="font-serif">
+    <html lang="en" suppressHydrationWarning className={source.variable}>
+      <body className="font-sans">
         <Providers>{children}</Providers>
       </body>
     </html>
