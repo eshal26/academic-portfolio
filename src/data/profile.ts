@@ -29,8 +29,7 @@ export const hero = {
 };
 
 export const bio = [
-  "I work at the intersection of **explainable AI**, **neuroscience** and **psychiatry**. I want AI models of brain activity that are not only accurate, but that rely on neurophysiologically meaningful signals, so they can reveal biomarkers of neurobehavioral conditions that clinicians can check.",
-  "For my undergraduate thesis at PIEAS, advised by Dr. Naeem Akhter and Dr. Kamran Safdar, I used concept activation vectors (TCAV) to test which EEG depression biomarkers a deep classifier encodes, and adapted the pipeline to portable consumer-grade headsets. This work was accepted at *IEEE FIT 2026*.",
+  "I work at the intersection of **explainable AI**, **neuroscience** and **psychiatry**. I want AI models of brain activity that are not only accurate, but that rely on neurophysiologically meaningful signals, so they can reveal biomarkers of neurobehavioral conditions.",
 ];
 
 export const stats = [
