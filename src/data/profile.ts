@@ -19,18 +19,18 @@ export const profile = {
 export const hero = {
   pre: "Developing",
   typed: ["explainable AI", "interpretable models"],
-  post: "to understand the brain in psychiatric disorders.",
+  post: "to understand the brain.",
   intro: "I build AI models that",
   story: [
     "learn from complex brain activity,",
-    "reveal neural biomarkers of psychiatric disorders,",
+    "reveal neural biomarkers of neurobehavioral conditions,",
     "enable accessible neurotechnology.",
   ],
 };
 
 export const bio = [
-  "I work at the intersection of **explainable AI**, **neuroscience** and **psychiatry**. I want AI models of brain activity that are not only accurate, but that rely on neurophysiologically meaningful signals, so they can reveal biomarkers of psychiatric disorders that clinicians can check.",
-  "For my undergraduate thesis at PIEAS, advised by Dr. Naeem Akhter and Dr. Kamran Safdar, I used concept activation vectors (TCAV) to test which established EEG depression biomarkers a deep classifier encodes, and adapted the pipeline to portable consumer-grade headsets. This work was accepted at *IEEE FIT 2026*.",
+  "I work at the intersection of **explainable AI**, **neuroscience** and **psychiatry**. I want AI models of brain activity that are not only accurate, but that rely on neurophysiologically meaningful signals, so they can reveal biomarkers of neurobehavioral conditions that clinicians can check.",
+  "For my undergraduate thesis at PIEAS, advised by Dr. Naeem Akhter and Dr. Kamran Safdar, I used concept activation vectors (TCAV) to test which EEG depression biomarkers a deep classifier encodes, and adapted the pipeline to portable consumer-grade headsets. This work was accepted at *IEEE FIT 2026*.",
 ];
 
 export const stats = [
@@ -66,7 +66,7 @@ export const publications: Publication[] = [
     dateLabel: "2026",
     status: "Accepted",
     summary:
-      "Classifies major depressive disorder from resting-state EEG with XceptionTimePlus, then uses concept activation vectors to test which established depression biomarkers the model encodes, including in a portable 10-channel, 128 Hz configuration.",
+      "Classifies major depressive disorder from resting-state EEG with XceptionTimePlus, then uses concept activation vectors to test which depression biomarkers the model encodes, including in a portable 10-channel, 128 Hz configuration.",
     tags: ["EEG", "Interpretability", "Depression"],
     links: [{ label: "Code", href: "https://github.com/eshal26/Thesis-Code-Xceptiontime" }],
     bibtex: `@inproceedings{nadeem2026interpretable,
@@ -102,7 +102,7 @@ export type Direction = {
 
 export const directions: Direction[] = [
   {
-    title: "Neural biomarkers of psychiatric disorders",
+    title: "Neural biomarkers of neurobehavioral conditions",
     color: "accent",
     art: "spectrum",
     description:
@@ -163,7 +163,7 @@ export const experience: Entry[] = [
     date: "Oct 2025 – May 2026",
     link: { label: "Code", href: "https://github.com/eshal26/Thesis-Code-Xceptiontime" },
     bullets: [
-      "Tested whether a deep classifier trained on resting-state EEG (Mumtaz HUSM dataset) relies on established depression biomarkers.",
+      "Tested whether a deep classifier trained on resting-state EEG (Mumtaz HUSM dataset) relies on known depression biomarkers.",
       "Computed six biomarkers from the literature (frontal alpha asymmetry, alpha/beta/theta power, theta/beta ratio, inter-hemispheric coherence) using band-pass filtering and Welch spectral estimation.",
       "Used TCAV to find which biomarkers the model's internal representations encode, tested each against random-concept controls, and compared MDD and control subjects with two-sample *t*-tests.",
       "Reached **91.3% accuracy** under subject-independent 10-fold cross-validation, which prevents subject-identity leakage between folds.",

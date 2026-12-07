@@ -9,12 +9,12 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { PublicationRow } from "@/components/PublicationRow";
 import { ResearchArt } from "@/components/ResearchArt";
 import { SectionHeader } from "@/components/SectionHeader";
-import { bio, directions, education, profile, projects, publications, stats } from "@/data/profile";
+import { bio, directions, profile, projects, publications } from "@/data/profile";
 
 const tone = {
-  accent: { text: "text-accent", rule: "bg-accent" },
-  blue: { text: "text-blue", rule: "bg-blue" },
-  gold: { text: "text-gold", rule: "bg-gold" },
+  accent: { rule: "bg-accent" },
+  blue: { rule: "bg-blue" },
+  gold: { rule: "bg-gold" },
 } as const;
 
 const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
@@ -30,28 +30,10 @@ export default function Home() {
 
         {/* ---------- About ---------- */}
         <section id="about" className="border-t border-line py-20">
-          <div className={`${wrap} grid gap-12 lg:grid-cols-[260px_1fr] lg:gap-16`}>
-            <dl className="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-6">
-              {stats.map((s) => (
-                <div key={s.value} className="border-l-2 border-accent/70 pl-4">
-                  <dt className="text-[2rem] font-semibold leading-none tracking-tight text-fg sm:text-[2.4rem]">{s.value}</dt>
-                  <dd className="mt-2 text-[0.8rem] leading-snug text-muted">{s.label}</dd>
-                </div>
-              ))}
-            </dl>
-
+          <div className={wrap}>
             <div>
               <p className="text-sm font-medium text-accent">About</p>
               <h2 className="mt-1 text-[2.2rem] font-medium tracking-[-0.025em]">{profile.name}</h2>
-              <div className="mt-3 space-y-0.5 text-[1rem] text-fg/85">
-                <p>{education.degree}, {education.date}</p>
-                <p>
-                  <a className="hover:text-accent" href={profile.institutionUrl} target="_blank" rel="noreferrer">
-                    {education.school}
-                  </a>
-                </p>
-                <p className="text-muted">{education.detail}</p>
-              </div>
               <div className="mt-6 max-w-2xl space-y-4 text-[1.08rem] leading-relaxed">
                 {bio.map((b) => (
                   <p key={b.slice(0, 20)}>
@@ -95,20 +77,6 @@ export default function Home() {
                     </div>
                     <h3 className="mt-5 text-[1.3rem] font-medium leading-snug tracking-[-0.01em]">{d.title}</h3>
                     <span className={`mt-3 h-[2px] w-8 ${c.rule}`} />
-                    <p className="mt-3 text-[0.98rem] leading-relaxed text-muted">{d.description}</p>
-                    <p className={`mt-4 text-sm font-semibold ${c.text}`}>Example work</p>
-                    <a
-                      href={d.example.href}
-                      {...(d.example.href?.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                      className="group mt-2 block rounded-lg border border-line bg-surface p-4 transition hover:border-fg/25"
-                    >
-                      <p className="text-[0.78rem] text-muted">{d.example.label}</p>
-                      <p className="mt-1 flex items-start justify-between gap-2 text-[1.05rem] font-semibold leading-snug">
-                        {d.example.title}
-                        <LuArrowUpRight size={15} className="mt-1 shrink-0 text-muted transition group-hover:text-fg" />
-                      </p>
-                      <p className="mt-1.5 text-[0.92rem] leading-relaxed text-muted">{d.example.text}</p>
-                    </a>
                   </article>
                 );
               })}
@@ -163,7 +131,6 @@ export default function Home() {
             </span>
           </div>
           <div className="text-[0.9rem] leading-relaxed text-muted">
-            <p>{profile.degree}</p>
             <p>{profile.institution}</p>
             <a href={`mailto:${profile.email}`} className="mt-2 inline-flex items-center gap-1 text-accent hover:underline">
               {profile.email} <LuArrowUpRight size={14} />

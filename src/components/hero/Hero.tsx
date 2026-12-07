@@ -141,9 +141,6 @@ export function Hero() {
               My GitHub <LuArrowUpRight size={17} />
             </a>
           </div>
-          <p className="mt-6 text-sm text-muted">
-            {profile.degree} <span className="mx-1.5 text-line">/</span> {profile.institutionShort}
-          </p>
         </div>
 
         {/* brain */}

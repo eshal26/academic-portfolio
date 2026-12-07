@@ -8,7 +8,7 @@ const source = Source_Sans_3({ subsets: ["latin"], variable: "--font-source", di
 export const metadata: Metadata = {
   title: "Eshal Ali",
   description:
-    "Eshal Ali: explainable AI for neuroscience and psychiatry, with a focus on EEG biomarkers of psychiatric disorders.",
+    "Eshal Ali: explainable AI for neuroscience and psychiatry, with a focus on EEG biomarkers of neurobehavioral conditions.",
   openGraph: {
     title: "Eshal Ali",
     description: "Explainable AI for neuroscience & psychiatry",
